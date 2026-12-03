@@ -1,0 +1,51 @@
+[
+  {
+    "name": "1.1.4's kFw: no SceShell NIDs for 3.61, 3.63 and 3.71 to 3.74, so the start screen was never hooked there (found 3 Dec 2026)",
+    "swap_back": [
+      [
+        "const ShellFw kFw[] = {\n    {0x0552F692, 0x23B7BE},  // 3.60\n    {0x532155E5, 0x23B7BE},  // 3.61\n    {0xBB4B0A3E, 0x23B85A},  // 3.63\n    {0x5549BF1F, 0x23B85A},  // 3.65\n    {0x34B4D82E, 0x23B85A},  // 3.67\n    {0x12DAC0F3, 0x23B85A},  // 3.68\n    {0x0703C828, 0x23B85A},  // 3.69\n    {0x2053B5A5, 0x23B85A},  // 3.70\n    {0xF476E785, 0x23B85A},  // 3.71\n    {0x939FFBE9, 0x23B85A},  // 3.72\n    {0x734D476A, 0x23B85A},  // 3.73\n    {0x51CB6207, 0x23B85A},  // 3.74\n};",
+        "const ShellFw kFw[] = {\n    {0x0552F692, 0x23B7BE},  // 3.60\n    {0x5549BF1F, 0x23B85A},  // 3.65\n    {0x34B4D82E, 0x23B85A}, {0x12DAC0F3, 0x23B85A}, {0x0703C828, 0x23B85A}, {0x2053B5A5, 0x23B85A},\n};"
+      ]
+    ]
+  },
+  {
+    "name": "A SceSysmodule NID typed wrong (a sample, 3 Dec 2026): SceSysmodule is one of the kernel modules bundled inside os0's bootimage, which the check couldn't read at first and called not unpacked; it must find the module on every firmware and say the NID isn't there",
+    "swap_back": [
+      [
+        "NetFn g_sysLoad = {\"SceSysmodule\", 0x03FCF19D, 0x79A0160A, 0};",
+        "NetFn g_sysLoad = {\"SceSysmodule\", 0x03FCF19D, 0x79A016A0, 0};"
+      ]
+    ],
+    "must_say": [
+      "3.60: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.61: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.63: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.65: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.67: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.68: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.69: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.70: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.71: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.72: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.73: 0x03FCF19D/0x79A016A0 in SceSysmodule",
+      "3.74: 0x03FCF19D/0x79A016A0 in SceSysmodule"
+    ]
+  },
+  {
+    "name": "The plugin importing a SceLibSsl function only 3.69 and later have (a sample, 3 Dec 2026): the plugin's own imports, read from its built .velf, must be on every firmware, or it doesn't load at all",
+    "imports_add": [
+      [
+        "0x68D6C3FF",
+        "0x16D7C7CA"
+      ]
+    ],
+    "must_say": [
+      "3.60: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.61: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.63: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.65: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.67: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)",
+      "3.68: plugin import 0x68D6C3FF/0x16D7C7CA (SceLibSsl)"
+    ]
+  }
+]

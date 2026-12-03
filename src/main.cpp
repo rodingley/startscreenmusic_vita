@@ -2042,7 +2042,7 @@ int g_tapWait;             // ticks until the tap fires itself
 // come after it: two presses would pause and play again, or skip twice).
 int g_tapSeq, g_tapPressedSeq = -1;  // taps landed; the last one a press was made for
 SceUInt64 g_tapPressedAt;
-const float kButtonX[3] = {112, 249, 386}, kButtonY = 262;  // panel units
+const float kButtonX[3] = {112, 249, 387}, kButtonY = 262;  // panel units (see the layout below)
 void press(uint32_t cmd);
 void pressForTap(uint32_t cmd);
 
@@ -2323,10 +2323,12 @@ const uint32_t kPlateTemplate = 0x1FF37238;  // a quick menu row (hidden) and it
 const uint32_t kFillTex = 0x3982F37E;
 const uint32_t kRimTex = 0xD8CDFAE1;  // applauncher_plugin's: clear for its first 5 pixels
 const float kRimSpill = 5;
-// Round the panel so its edge is 8 pixels from what is inside on every side
-// (the cover is at the panel's left and top; the volume icon ends a pixel
-// in from its right, the buttons a pixel up from its bottom).
-const float kGlassLeft = 10, kGlassRight = 9, kGlassTop = 10, kGlassBottom = 11;
+// Round the panel with the widget dead centre in it, measured by what the
+// Vita draws: the cover is at the panel's left and top; the volume icon's
+// last (soft) pixel is a pixel in from its right, the buttons' a pixel up from
+// its bottom. The glass's edge is then 8 pixels from all of them, on every
+// side (tools/check_centring.py measures it on every make).
+const float kGlassLeft = 10, kGlassRight = 10, kGlassTop = 10, kGlassBottom = 12;
 const float kFillInset = 2;
 const float kGlassDark = 0.50f;  // the dark's alpha: half, so the lines read on bright wallpapers too
 paf::graph::Surface *g_fillTex, *g_rimTex;  // held for good
@@ -2516,7 +2518,21 @@ void addPanel(paf::ui::Widget* page) {
     // title, artist and the song's time from x 170, the time's digits level
     // with the cover's bottom (y 74 / 110 / 146, the time from addTimeLine);
     // bar centre (249, 200);
-    // buttons at (112 / 249 / 386, 262). Left-anchored
+    // buttons at (112 / 249 / 387, 262). The bar, its two speakers, the
+    // buttons and their symbols are Sony's quick menu parts, used as they are
+    // and not re-centred here. As in Sony's Quick Menu, the buttons sit
+    // centred under the bar, not on the panel: impose_plugin's Music row puts
+    // its bar and its play button both at x 180, the previous and next
+    // buttons at 43 and 317 (137 apart), so the row spans the bar's track. And
+    // Sony's bar keeps its speakers 16 and 22 units from its track, so with the
+    // speakers filling the clock's box the track and the buttons sit 3 units
+    // (2 px) left of the panel's centre (249, not 252). Kept on purpose:
+    // tests/centring/baseline.json. Next at 387, not Sony's 249 + 137 = 386: on
+    // the Vita's whole pixels 386 leaves 23 px between previous and play but 22
+    // between play and next; 387 makes both 23 (previous 103-180, play 204-281,
+    // next 305-382, the bar's track 103-382), and its symbol 21 px from each
+    // side, as the previous one's. The cover square is Sony's too (the Music
+    // app's no-cover square when a song has no picture). Left-anchored
     // parts count from the group's left edge (-364); text takes its left edge
     // from the position; the title's and artist's vertical alignment shifts
     // them 20. No "Music" heading: the cover says what it is.
@@ -2533,7 +2549,7 @@ void addPanel(paf::ui::Widget* page) {
         {kPrev, 112, 262, false, 0},    {kPrevIcon, 112, 262, false, 0},
         {kPlay, 249, 262, false, 0},    {kPlayIcon, 249, 262, false, 0},
         {kPauseIcon, 249, 262, false, 0},
-        {kNext, 386, 262, false, 0},    {kNextIcon, 386, 262, false, 0},
+        {kNext, 387, 262, false, 0},    {kNextIcon, 387, 262, false, 0},
     };
     for (unsigned i = 0; i < sizeof(places) / sizeof(places[0]); i++) {
         paf::ui::Widget* w = part(places[i].id);
@@ -2609,8 +2625,9 @@ void addPanel(paf::ui::Widget* page) {
 }
 
 // ── The start screen's setup function ──────────────────────────────────────
-// Offsets from Skinpeel's source (skinpeel.c, GetOffsets): its 3.60 case,
-// and the offset its commented-out cases share for five later NIDs. Checked
+// Every firmware from 3.60 to 3.74: each SceShell's NID, and where its start
+// screen setup is, found in that firmware's own SceShell by its 3.65 code
+// (tools/check_firmwares.py checks this table on every make). Checked again
 // before hooking: the function must save lr, and +0x13E must be a call.
 
 struct ShellFw {
@@ -2618,8 +2635,17 @@ struct ShellFw {
 };
 const ShellFw kFw[] = {
     {0x0552F692, 0x23B7BE},  // 3.60
+    {0x532155E5, 0x23B7BE},  // 3.61
+    {0xBB4B0A3E, 0x23B85A},  // 3.63
     {0x5549BF1F, 0x23B85A},  // 3.65
-    {0x34B4D82E, 0x23B85A}, {0x12DAC0F3, 0x23B85A}, {0x0703C828, 0x23B85A}, {0x2053B5A5, 0x23B85A},
+    {0x34B4D82E, 0x23B85A},  // 3.67
+    {0x12DAC0F3, 0x23B85A},  // 3.68
+    {0x0703C828, 0x23B85A},  // 3.69
+    {0x2053B5A5, 0x23B85A},  // 3.70
+    {0xF476E785, 0x23B85A},  // 3.71
+    {0x939FFBE9, 0x23B85A},  // 3.72
+    {0x734D476A, 0x23B85A},  // 3.73
+    {0x51CB6207, 0x23B85A},  // 3.74
 };
 
 tai_hook_ref_t g_lockInitRef;

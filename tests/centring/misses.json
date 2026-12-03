@@ -1,0 +1,12 @@
+[
+  {
+    "file": "1.1-widget-1px-low.png",
+    "must_fail": ["widget gaps down"],
+    "why": "1.1 to 1.1.3: the widget sat 1 px low in its glass (10 px above it, 8 below)"
+  },
+  {
+    "file": "1.1.4-gaps-8-and-7.png",
+    "must_fail": ["widget gaps across", "widget gaps down", "button gaps"],
+    "why": "1.1.4: the glass 8 px from the widget on the left and top but 7 on the right and bottom, and the buttons 23 px apart on one side of play but 22 on the other"
+  }
+]

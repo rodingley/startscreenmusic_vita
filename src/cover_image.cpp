@@ -82,6 +82,11 @@ struct Cells {
     void init(uint8_t* work, int w, int h, int maxSide) {
         square = w < h ? w : h;
         side = square < maxSide ? square : maxSide;
+        // The middle square: centred to the source pixel. When the sides differ
+        // by an odd number of pixels the square sits half a source pixel nearer
+        // the top or left (a square of whole pixels can't do better). On the
+        // panel's 110-pixel cover that is a tenth of a pixel for a 550-pixel
+        // picture, and within the centring check's 0.75 for any of 74 or more.
         ox = (w - square) / 2;
         oy = (h - square) / 2;
         step = (square + side * 16 - 1) / (side * 16);

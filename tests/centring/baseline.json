@@ -1,0 +1,10 @@
+{
+  "tolerance": 0.75,
+  "kept": [
+    {
+      "check": "button row across",
+      "offset": -2.0,
+      "why": "As in Sony's Quick Menu: impose_plugin's Music row (template 0x8B23313D) puts its volume bar and its play button both at x 180, the previous and next buttons at 43 and 317 (137 apart), so the buttons are centred under the bar, not on the panel. Sony's bar keeps its two speakers 16 and 22 units from its track, so with the speakers filling the clock's box the track, and the buttons under it, sit 3 Quick Menu units left of the panel's centre: measured 2.0 px (the track and the button row 103 to 382, the glass 52 to 437). See the layout in src/main.cpp."
+    }
+  ]
+}

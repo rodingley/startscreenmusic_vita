@@ -32,7 +32,7 @@ It works like one of the Vita's own features:
 
 ## Download and install
 
-Get `startscreenmusic.suprx` from the [Releases](../../releases) page. Firmware 3.65 with Ensō and taiHEN (tested on a PCH-1000 with an SD2Vita through StorageMgr); 3.60 and 3.67 to 3.74 should work: the plugin checks SceShell before hooking it, and on a firmware it doesn't know it does nothing.
+Get `startscreenmusic.suprx` from the [Releases](../../releases) page. Every homebrew firmware, 3.60 to 3.74, with taiHEN: tested on a PCH-1000 with 3.65 (Ensō, an SD2Vita through StorageMgr); checked against every firmware from 3.60 to 3.74. The plugin checks SceShell before hooking it, and on a firmware it doesn't know it does nothing.
 
 1. Copy `startscreenmusic.suprx` to `ur0:tai/`.
 2. Add it under `*main` in `ur0:tai/config.txt`:
@@ -72,7 +72,7 @@ In `ux0:data/startscreenmusic/`: the small covers (`covers/`) and the list of so
 
 ### Testing and reporting a problem
 
-Start Screen Music is tested on a PCH-1000 with 3.65. Reports from 3.60, 3.67 to 3.74, the PCH-2000 and the PS TV help most.
+Start Screen Music is tested on a PCH-1000 with 3.65 and checked against every firmware from 3.60 to 3.74. Reports from other firmwares, the PCH-2000 and the PS TV help most.
 
 1. Play a song, lock the Vita with the power button and wake it: the song, its cover and the buttons should show. Take a screenshot (PS + START).
 2. Try previous, pause, play, next and the volume bar.
@@ -100,6 +100,8 @@ make
 
 The result is `build/startscreenmusic.suprx`.
 
+`make` also runs two checks: the panel's centring (`tools/check_centring.py`), and a check against every firmware from 3.60 to 3.74, which needs each firmware's unpacked files and isn't in this repository. Without it, configure with `cmake -DFIRMWARE_CHECK=OFF ..`.
+
 With VitaShell's FTP on (SELECT in VitaShell), `make send` builds and puts the plugin in `ur0:tai/`, and `make log` brings back its log and any new screenshots (deleting those from the Vita). Set the Vita's IP once with `cmake -DVITA_IP=192.168.1.20 ..`.
 
 ### Publishing a new version
@@ -121,6 +123,8 @@ The auto-updater reads the latest release's tag and downloads `release/startscre
 | `tools/get_paf.sh` | Fetches the PAF headers |
 | `tools/fetch_log.sh` | `make log`: brings back the log and screenshots |
 | `tools/rco_dump.py` | Reads the Vita's RCO resource files |
+| `tools/check_centring.py`, `tests/centring/` | On every `make`: measures the panel on the README picture and on test screenshots; the gaps on opposite sides must match |
+| `tests/firmware/misses.json` | Mistakes the firmware check must keep catching |
 
 ## Legal notice
 

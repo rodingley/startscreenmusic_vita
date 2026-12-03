@@ -30,6 +30,7 @@ last=$(cat "$shots/.last" 2>/dev/null || date -v-3H +%Y-%m-%d-%H%M%S)
 newest="$last"
 count=0
 failed=""
+new=""
 names() { curl --fail -sS "$1" | tr -d '\r' | awk -v want="$2" 'substr($1, 1, 1) == want { print $NF }'; }
 for dir in $(names "$base/ux0:/picture/SCREENSHOT/" d); do
     for file in $(names "$base/ux0:/picture/SCREENSHOT/$dir/" -); do
@@ -37,6 +38,7 @@ for dir in $(names "$base/ux0:/picture/SCREENSHOT/" d); do
         if expr "$stamp" \> "$last" > /dev/null; then
             if curl --fail -sS -o "$shots/$file" "$base/ux0:/picture/SCREENSHOT/$dir/$file" && [ -s "$shots/$file" ]; then
                 count=$((count + 1))
+                case "$file" in *.png) new="$new $shots/$file" ;; esac
                 curl --fail -sS -o /dev/null -Q "DELE /ux0:/picture/SCREENSHOT/$dir/$file" "$base/" ||
                     echo "Couldn't delete $file from the Vita"
                 if expr "$stamp" \> "$newest" > /dev/null; then newest="$stamp"; fi
@@ -72,3 +74,8 @@ if [ -s "$out/vita_delete.txt" ]; then
     : > "$out/vita_delete.txt"
 fi
 echo "$count new screenshot(s) in build/screenshots (deleted from the Vita)"
+
+# The panel's centring, measured on each new screenshot that shows it.
+if [ -n "$new" ]; then
+    python3 "$(dirname "$0")/check_centring.py" $new || echo "A screenshot shows the panel off centre: see above."
+fi
