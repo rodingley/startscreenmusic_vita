@@ -1,0 +1,52 @@
+Start Screen Plus licence
+
+Copyright (c) 2026 rodi (https://github.com/rodingley)
+
+This licence covers Start Screen Plus: its source code, the plugin built from it
+and the files in this repository ("the plugin").
+
+You may:
+
+1. Read the code and learn from it, and use what you learn in your own work.
+2. Install and use the plugin.
+3. Share the plugin unchanged, free of charge, with this licence.
+4. Change it for yourself, and use your changed version yourself.
+5. Send changes to the author, including through a fork and a pull request on
+   GitHub.
+
+You may not:
+
+1. Share or publish a changed version, or a project with this code copied into
+   it, except as set out below.
+2. Sell the plugin, changed or not, or charge for access to it.
+
+If the plugin is broken and left unfixed:
+
+If the plugin stops working, this is reported in an issue at
+https://github.com/rodingley/startscreenplus_vita, and 12 months pass after that
+without a fix or a reply from the author, anyone may share a version that fixes
+it, as long as it:
+
+1. has another name;
+2. credits rodi and links to the repository above;
+3. says what was changed;
+4. is free of charge and comes with this licence;
+5. doesn't take its updates from the repository above.
+
+A plugin that works but isn't updated is not broken: this part doesn't apply to
+it, however long it goes without a new release. Versions shared this way may go
+on being shared if the author comes back to the plugin.
+
+Other people's work:
+
+Parts of this repository that come from others, listed in README.md, keep their
+own terms. Nothing here limits rights that the law or GitHub's terms give you.
+
+No warranty:
+
+The plugin is provided "as is", without warranty of any kind. You use it at your
+own risk. As far as the law allows, the author is not liable for any damage or
+loss that comes from the plugin, from using it or from changed versions of it.
+
+This licence ends for you if you break it. If you put that right within 30 days,
+it applies to you again.
